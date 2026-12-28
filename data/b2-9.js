@@ -17,7 +17,7 @@ window.QUIZ = (() => {
       const [k, a, b, c, d, e] = p;
       if (k === 'L') { see(a, b); see(c, d); g += `<line x1="${f(a)}" y1="${f(-b)}" x2="${f(c)}" y2="${f(-d)}" stroke="${{ r: '#A54E2A', g: '#c9c2b6', p: '#6b3a6e' }[e] || '#1B1F24'}"${e === 'd' ? ' stroke-dasharray="4 3"' : ''}/>`; }
       else if (k === 'T') { see(a, b, 5 + String(c).length * (d ? d / 3 : 2.5)); g += `<text x="${f(a)}" y="${f(-b + (d ? d / 3 : 4))}" text-anchor="middle"${d ? ` font-size="${d}" font-weight="700"` : ''}>${c}</text>`; }
-      else if (k === 't') { see(a, b, 6); g += `<text x="${f(a)}" y="${f(-b + 3)}" text-anchor="middle" font-size="${d || 9}">${c}</text>`; }
+      else if (k === 't') { const w = Math.max(6, String(c).length * (d || 9) * 0.3); see(a - w, b - 6); see(a + w, b + 6); g += `<text x="${f(a)}" y="${f(-b + 3)}" text-anchor="middle" font-size="${d || 9}">${c}</text>`; }
       else if (k === 'P') { a.forEach(q => see(...q)); g += `<polyline points="${a.map(([x, y]) => f(x) + ',' + f(-y)).join(' ')}" fill="none" stroke="${b === 'r' ? '#A54E2A' : b === 'k' ? '#1B1F24' : '#6b3a6e'}" stroke-width="1.6"${c ? ' stroke-dasharray="5 3"' : ''}/>`; }
       else if (k === 'D') { see(a, b, 3); g += `<circle cx="${f(a)}" cy="${f(-b)}" r="2.5"/>`; }
       else if (k === 'C') { see(a, b, c); g += `<circle cx="${f(a)}" cy="${f(-b)}" r="${c}" fill="none" stroke="#1B1F24"${d ? ' stroke-dasharray="4 3"' : ''}/>`; }
