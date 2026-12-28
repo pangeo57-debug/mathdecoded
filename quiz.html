@@ -63,6 +63,11 @@
   .q-tag { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; background: var(--teal); color: var(--cream-2); padding: 0.25em 0.7em; border-radius: 999px; margin-bottom: 0.7rem; }
   .q-num { color: var(--ink-soft); font-weight: 700; margin-right: 0.35em; }
   .q-text { font-size: 1.08rem; margin-bottom: 1rem; }
+  .q-table { border-collapse: collapse; margin: .7rem 0; display: block; overflow-x: auto; }
+  .q-table td { border: 1px solid var(--border); padding: .25em .7em; text-align: center; min-width: 2.4em; }
+  .q-text details { margin-top: .6rem; font-size: .92rem; color: var(--ink-soft); }
+  .q-text summary { cursor: pointer; font-weight: 700; }
+  .q-text svg { max-width: 100%; height: auto; vertical-align: middle; margin: .3rem 0; }
   .q-fig { margin: 0 0 1rem; display: flex; justify-content: center; }
   .q-fig svg { max-width: 100%; height: auto; max-height: 220px; }
   .q-options { display: grid; gap: 0.6rem; }
@@ -383,7 +388,7 @@ function start(meta, quiz) {
 
     const q = document.createElement('div');
     q.className = 'q-text';
-    q.innerHTML = `<span class="q-num">${i + 1}.</span>${item.q}`;
+    q.innerHTML = `<span class="q-num">${item.num || i + 1 + '.'}</span> ${item.q}`;
     card.appendChild(q);
 
     if (item.fig) {
@@ -420,7 +425,7 @@ function start(meta, quiz) {
       return;
     }
     let locked = false;
-    shuffled(item.options).forEach(({ v, i: orig }) => {
+    (item.fixed ? item.options.map((v, i) => ({ v, i })) : shuffled(item.options)).forEach(({ v, i: orig }) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'q-option'; b.innerHTML = v;
       b.dataset.orig = orig;
