@@ -276,6 +276,11 @@ function start(meta, quiz) {
   const saved = P ? P.chapter(meta.id) : {};
 
   const label = document.getElementById('progressLabel');
+  // ό,τι τύπος δεν χωράει ούτε μόνος του σε μία γραμμή, σπάει στα «=» και «+» αντί να κόβεται
+  const fit = el => {
+    const st = getComputedStyle(el), room = el.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight);
+    if (room > 0) el.querySelectorAll('.katex').forEach(k => { if (k.getBoundingClientRect().width > room) k.classList.add('wrap'); });
+  };
   const rosette = document.getElementById('rosette');
   const update = () => {
     document.getElementById('progressFill').style.width = Math.round(answered / items.length * 100) + '%';
@@ -295,12 +300,14 @@ function start(meta, quiz) {
     const parts = ['']; let depth = 0;
     for (let k = 0; k < t.length; k++) {
       const c = t[k];
+      // κάθε «⇒» ξεκινά νέο κομμάτι, ώστε οι αλυσίδες να αλλάζουν γραμμή ανάμεσα στα βήματα
+      if (!depth && /^\\(Rightarrow|Leftrightarrow)/.test(t.slice(k, k + 16)) && parts[parts.length - 1].trim()) { parts.push('\u0000'); }
       if (c === '\\') { parts[parts.length - 1] += c + (t[++k] || ''); continue; }
       if ('{(['.includes(c)) depth++; else if ('})]'.includes(c)) depth--;
       if (c === ',' && !depth) parts.push(''); else parts[parts.length - 1] += c;
     }
-    const list = parts.map(x => x.replace(/^(\\ |\s)+|(\\ |\s)+$/g, ''));
-    return list.length > 1 && list.every(Boolean) ? list.map(x => `$${x}$`).join(', ') : m;
+    const list = parts.map(x => ({ step: x[0] === '\u0000', tex: x.replace('\u0000', '').replace(/^(\\ |\s)+|(\\ |\s)+$/g, '') }));
+    return list.length > 1 && list.every(x => x.tex) ? list.map((x, n) => (n ? (x.step ? ' ' : ', ') : '') + `$${x.tex}$`).join('') : m;
   });
 
   let sec = null, kind = null, secName, kindName;
@@ -365,7 +372,7 @@ function start(meta, quiz) {
       show.type = 'button'; show.className = 'show-btn'; show.textContent = 'Δες τη λύση';
       show.addEventListener('click', () => {
         if (!explain.classList.contains('show')) { answered++; update(); P && P.record(meta.id, i, 's'); }
-        explain.classList.add('show'); show.style.display = 'none';
+        explain.classList.add('show'); show.style.display = 'none'; fit(explain);
       });
       card.append(show, explain);
       place(card, item.tag);
@@ -397,7 +404,7 @@ function start(meta, quiz) {
             correctAnswer: item.options[item.correct], studentAnswer: v, explain: item.explain,
           }));
         }
-        explain.classList.add('show');
+        explain.classList.add('show'); fit(explain);
         update();
       });
       opts.appendChild(b);
@@ -410,6 +417,7 @@ function start(meta, quiz) {
 
   render(root);
   update();
+  document.fonts.ready.then(() => root.querySelectorAll('.q-text, .q-option').forEach(fit));
 
   // φίλτρα ανά ενότητα, και «τα λάθη μου»
   const box = document.getElementById('filters');
