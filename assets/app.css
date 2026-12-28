@@ -127,6 +127,8 @@ footer { padding: 2.5rem 1rem; text-align: center; font-size: 0.85rem; color: va
 .q-text details { margin-top: 0.6rem; font-size: 0.92rem; color: var(--soft); }
 .q-text summary { cursor: pointer; font-weight: 700; font-family: var(--ui); }
 .q-text svg, .q-explain > svg { max-width: 100%; height: auto; vertical-align: middle; margin: 0.3rem 0; }
+/* τα ριζικά του KaTeX είναι κι αυτά svg: κρατούν το δικό τους ύψος */
+.q-text .katex svg, .q-explain .katex svg { max-width: none; height: inherit; margin: 0; vertical-align: baseline; }
 .q-fig { margin: 0 0 1rem; display: flex; justify-content: center; }
 .q-fig svg { max-width: 100%; height: auto; max-height: 220px; }
 
