@@ -63,11 +63,12 @@
   .q-tag { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; background: var(--teal); color: var(--cream-2); padding: 0.25em 0.7em; border-radius: 999px; margin-bottom: 0.7rem; }
   .q-num { color: var(--ink-soft); font-weight: 700; margin-right: 0.35em; }
   .q-text { font-size: 1.08rem; margin-bottom: 1rem; }
+  .q-text, .q-explain, .q-option { overflow-x: auto; overflow-y: hidden; }
   .q-table { border-collapse: collapse; margin: .7rem 0; display: block; overflow-x: auto; }
   .q-table td { border: 1px solid var(--border); padding: .25em .7em; text-align: center; min-width: 2.4em; }
   .q-text details { margin-top: .6rem; font-size: .92rem; color: var(--ink-soft); }
   .q-text summary { cursor: pointer; font-weight: 700; }
-  .q-text svg { max-width: 100%; height: auto; vertical-align: middle; margin: .3rem 0; }
+  .q-text svg, .q-explain > svg { max-width: 100%; height: auto; vertical-align: middle; margin: .3rem 0; }
   .q-fig { margin: 0 0 1rem; display: flex; justify-content: center; }
   .q-fig svg { max-width: 100%; height: auto; max-height: 220px; }
   .q-options { display: grid; gap: 0.6rem; }
@@ -369,6 +370,20 @@ function start(meta, quiz) {
     }
   };
 
+  // Σπάει τις λίστες «$α, β, γ$» σε ξεχωριστούς τύπους, για να αλλάζουν γραμμή στο κινητό.
+  const splitMath = s => s.replace(/\$\$[\s\S]*?\$\$|\$([^$]+)\$/g, (m, t) => {
+    if (t === undefined) return m;
+    const parts = ['']; let depth = 0;
+    for (let k = 0; k < t.length; k++) {
+      const c = t[k];
+      if (c === '\\') { parts[parts.length - 1] += c + (t[++k] || ''); continue; }
+      if ('{(['.includes(c)) depth++; else if ('})]'.includes(c)) depth--;
+      if (c === ',' && !depth) parts.push(''); else parts[parts.length - 1] += c;
+    }
+    const list = parts.map(x => x.replace(/^(\\ |\s)+|(\\ |\s)+$/g, ''));
+    return list.length > 1 && list.every(Boolean) ? list.map(x => `$${x}$`).join(', ') : m;
+  });
+
   items.forEach((item, i) => {
     const card = document.createElement('div');
     card.className = 'q-card';
@@ -388,7 +403,7 @@ function start(meta, quiz) {
 
     const q = document.createElement('div');
     q.className = 'q-text';
-    q.innerHTML = `<span class="q-num">${item.num || i + 1 + '.'}</span> ${item.q}`;
+    q.innerHTML = `<span class="q-num">${item.num || i + 1 + '.'}</span> ${splitMath(item.q)}`;
     card.appendChild(q);
 
     if (item.fig) {
@@ -401,7 +416,7 @@ function start(meta, quiz) {
     opts.className = 'q-options';
     const explain = document.createElement('div');
     explain.className = 'q-explain';
-    explain.innerHTML = `<span class="lbl">Λύση</span>${item.explain}`;
+    explain.innerHTML = `<span class="lbl">Λύση</span>${splitMath(item.explain)}`;
 
     const aiRow = document.createElement('div');
     aiRow.className = 'ai-row'; aiRow.style.display = 'none';
@@ -427,7 +442,7 @@ function start(meta, quiz) {
     let locked = false;
     (item.fixed ? item.options.map((v, i) => ({ v, i })) : shuffled(item.options)).forEach(({ v, i: orig }) => {
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'q-option'; b.innerHTML = v;
+      b.type = 'button'; b.className = 'q-option'; b.innerHTML = splitMath(v);
       b.dataset.orig = orig;
       b.addEventListener('click', () => {
         if (locked) return;
