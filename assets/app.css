@@ -1,0 +1,176 @@
+/* Ασκήσεις MathDecoded. Τα χρώματα είναι του λογότυπου, κάθε τάξη έχει το δικό της. */
+:root {
+  --ground: #EDE6D3;
+  --sheet: #FCF9F1;
+  --sheet-2: #F4EEDD;
+  --ink: #1B1F24;
+  --soft: #55514A;
+  --line: rgba(27,31,36,0.14);
+  --teal: #3C6077;
+  --orange: #E0892F;
+  --terra: #B04A26;
+  --green: #2F6E42;
+  --red: #A93226;
+  --g: var(--teal);
+  --g-text: #2F5066;
+  --g-on: #FFFDF7;
+  --ui: 'Commissioner', system-ui, sans-serif;
+  --book: 'Literata', Georgia, serif;
+  --head-h: 56px;
+}
+[data-grade="1"] { --g: var(--teal); --g-text: #2F5066; --g-on: #FFFDF7; }
+[data-grade="2"] { --g: var(--orange); --g-text: #8A510F; --g-on: #1B1F24; }
+[data-grade="3"] { --g: var(--terra); --g-text: #9A3E1D; --g-on: #FFFDF7; }
+[data-grade="4"] { --g: #26343F; --g-text: #26343F; --g-on: #FFFDF7; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--ui); color: var(--ink); background: var(--ground); line-height: 1.5; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+button { font-family: inherit; color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--g-text); outline-offset: 2px; }
+h1, h2, h3 { margin: 0; line-height: 1.2; }
+
+.top { position: sticky; top: 0; z-index: 30; background: var(--ground); border-bottom: 1px solid var(--line); height: var(--head-h); }
+.top nav { max-width: 920px; height: 100%; margin: 0 auto; padding: 0 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; }
+.brand { display: flex; align-items: center; gap: 0.55rem; text-decoration: none; font-weight: 800; font-size: 1.1rem; }
+.brand img { width: 34px; height: 34px; border-radius: 50%; }
+.back { text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 0.55em 0; white-space: nowrap; }
+.back:hover { color: var(--g-text); text-decoration: underline; }
+
+.page { max-width: 920px; margin: 0 auto; padding: 0 1rem; }
+.page.narrow { max-width: 752px; }
+footer { padding: 2.5rem 1rem; text-align: center; font-size: 0.85rem; color: var(--soft); }
+
+/* ρόδακας */
+.rosette { display: block; flex: none; }
+.rosette path { stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.rosette .r0 { fill: var(--sheet); stroke-opacity: 0.45; }
+.rosette .r1 { fill: var(--orange); }
+.rosette .r2 { fill: var(--terra); }
+.rosette .r3 { fill: var(--teal); }
+.rosette .hub { fill: var(--sheet); stroke: var(--ink); stroke-width: 2; }
+.rosette text { font-family: var(--ui); font-weight: 800; font-size: 20px; fill: var(--ink); }
+
+/* ---------- λίστα κεφαλαίων ---------- */
+.intro { padding: 2rem 0 1.4rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.intro .rosette { width: clamp(84px, 22vw, 150px); height: auto; aspect-ratio: 1; }
+.intro h1 { font-size: clamp(2.2rem, 7vw, 3.4rem); font-weight: 800; letter-spacing: -0.025em; }
+.intro p { margin: 0.5rem 0 0; color: var(--soft); font-size: 1.05rem; max-width: 46ch; }
+
+.grades { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+@media (min-width: 700px) { .grades { grid-template-columns: repeat(4, 1fr); } }
+.grade-tab { text-align: left; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--sheet); padding: 0.8rem 0.95rem; cursor: pointer; display: grid; gap: 0.1rem; }
+.grade-tab b { font-size: 2rem; font-weight: 800; line-height: 1.1; color: var(--g-text); }
+.grade-tab span { font-weight: 700; }
+.grade-tab small { font-size: 0.8rem; color: var(--soft); }
+.grade-tab[aria-selected="true"] { background: var(--g); color: var(--g-on); }
+.grade-tab[aria-selected="true"] b, .grade-tab[aria-selected="true"] small { color: inherit; }
+
+.resume { display: flex; align-items: center; gap: 0.9rem; margin-top: 1rem; padding: 0.8rem 1rem; border-radius: 12px; background: var(--ink); color: #F6F1E5; text-decoration: none; }
+.resume .rosette { width: 46px; height: 46px; }
+.resume .rosette .r0, .resume .rosette .hub { fill: #F6F1E5; }
+.resume strong { display: block; font-size: 1rem; }
+.resume small { display: block; font-size: 0.82rem; opacity: 0.8; }
+
+.block { margin-top: 1.8rem; }
+.block > h2 { font-size: 1.15rem; font-weight: 800; margin-bottom: 0.6rem; }
+.rows { background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: grid; }
+@media (min-width: 700px) { .rows { grid-template-columns: 1fr 1fr; } }
+.row { display: flex; align-items: center; gap: 0.9rem; padding: 0.8rem 0.9rem; text-decoration: none; box-shadow: 0 0 0 0.5px var(--line); min-width: 0; }
+.row:hover { background: var(--sheet-2); }
+.row:focus-visible { outline-offset: -3px; }
+.row .rosette { width: 58px; height: 58px; }
+.row strong { display: block; font-weight: 700; line-height: 1.3; }
+.row small { display: block; margin-top: 0.15rem; font-size: 0.82rem; color: var(--soft); }
+.row small em { font-style: normal; color: var(--red); font-weight: 600; }
+.rows.wide { grid-template-columns: 1fr; margin-top: 0.6rem; }
+
+.extra { margin-top: 1.8rem; }
+.extra summary { cursor: pointer; font-weight: 700; padding: 0.7rem 0; }
+.extra .block { margin-top: 0.6rem; margin-bottom: 1rem; }
+
+/* ---------- σελίδα ασκήσεων ---------- */
+.bar { position: sticky; top: var(--head-h); z-index: 25; height: 6px; background: #DBC8AA; }
+.bar i { display: block; height: 100%; width: 0; background: var(--g); transition: width 0.25s ease; }
+.chapter-head { display: flex; align-items: center; gap: 1rem; padding-top: 1.5rem; padding-bottom: 1rem; }
+.chapter-head .rosette { width: 84px; height: 84px; }
+.chapter-head p { margin: 0 0 0.2rem; font-size: 0.88rem; font-weight: 700; color: var(--g-text); }
+.chapter-head h1 { font-size: clamp(1.4rem, 5vw, 2.1rem); font-weight: 800; letter-spacing: -0.015em; }
+.chapter-head .count { margin: 0.35rem 0 0; font-weight: 500; color: var(--soft); }
+
+.filters { position: sticky; top: calc(var(--head-h) + 6px); z-index: 20; background: var(--ground); border-bottom: 1px solid var(--line); }
+.filters .page { display: flex; gap: 0.45rem; overflow-x: auto; padding-top: 0.6rem; padding-bottom: 0.6rem; scrollbar-width: none; }
+.filters .page::-webkit-scrollbar { display: none; }
+.filters:not(:has(.chip)) { display: none; }
+@media (min-width: 700px) { .filters .page { flex-wrap: wrap; } }
+.chip { flex: none; border: 1.5px solid var(--line); background: var(--sheet); border-radius: 999px; padding: 0.45em 0.95em; font-size: 0.86rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.chip.active { background: var(--g); border-color: var(--g); color: var(--g-on); }
+.chip.mine { border-color: var(--red); color: var(--red); }
+.chip.mine.active { background: var(--red); color: #FFFDF7; }
+
+#quizRoot { scroll-margin-top: 140px; }
+.sec > h2 { font-size: 1.3rem; font-weight: 800; margin: 2rem 0 0.2rem; }
+.kind > h3 { font-size: 0.95rem; font-weight: 700; color: var(--g-text); margin: 1.1rem 0 0.6rem; }
+
+.q-card { background: var(--sheet); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.15rem; margin-bottom: 0.8rem; }
+@media (min-width: 700px) { .q-card { padding: 1.4rem 1.6rem; } }
+.q-top { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.35rem; }
+.q-num { font-weight: 800; color: var(--g-text); }
+.q-text { font-family: var(--book); font-size: 1.05rem; line-height: 1.7; margin-bottom: 0.9rem; }
+.q-text, .q-explain, .q-option { overflow-x: auto; overflow-y: hidden; }
+.q-table { border-collapse: collapse; margin: 0.7rem 0; display: block; overflow-x: auto; }
+.q-table td { border: 1px solid rgba(27,31,36,0.3); padding: 0.25em 0.7em; text-align: center; min-width: 2.4em; }
+@media (max-width: 480px) { .q-table td { padding: 0.2em 0.35em; min-width: 1.8em; font-size: 0.92em; } }
+.q-text details { margin-top: 0.6rem; font-size: 0.92rem; color: var(--soft); }
+.q-text summary { cursor: pointer; font-weight: 700; font-family: var(--ui); }
+.q-text svg, .q-explain > svg { max-width: 100%; height: auto; vertical-align: middle; margin: 0.3rem 0; }
+.q-fig { margin: 0 0 1rem; display: flex; justify-content: center; }
+.q-fig svg { max-width: 100%; height: auto; max-height: 220px; }
+
+.q-options { display: grid; gap: 0.5rem; }
+.q-options.pair { grid-template-columns: 1fr 1fr; }
+.q-option { display: block; width: 100%; min-height: 46px; text-align: left; padding: 0.6em 0.95em; border-radius: 10px; border: 1.5px solid rgba(27,31,36,0.25); background: transparent; font-family: var(--book); font-size: 1rem; cursor: pointer; }
+.q-options.pair .q-option { text-align: center; font-family: var(--ui); font-weight: 700; }
+.q-option:hover:not(:disabled) { border-color: var(--g-text); background: var(--sheet-2); }
+.q-option:disabled { cursor: default; color: var(--ink); }
+.q-option.correct { background: rgba(47,110,66,0.14); border-color: var(--green); font-weight: 700; }
+.q-option.correct::after { content: ' ✓'; color: var(--green); font-family: var(--ui); }
+.q-option.wrong { background: rgba(169,50,38,0.1); border-color: var(--red); }
+.q-option.wrong::after { content: ' ✗'; color: var(--red); font-family: var(--ui); }
+
+.show-btn { width: 100%; min-height: 46px; border: 1.5px solid var(--g); border-radius: 10px; background: transparent; color: var(--g-text); font-weight: 700; font-size: 0.95rem; cursor: pointer; }
+.show-btn:hover { background: var(--g); color: var(--g-on); }
+@media (min-width: 700px) { .show-btn { width: auto; padding: 0 1.6em; } }
+
+.q-explain { display: none; margin-top: 0.9rem; padding: 0.85em 1em; background: var(--sheet-2); border-radius: 10px; font-family: var(--book); font-size: 0.98rem; line-height: 1.9; overflow-x: auto; }
+.q-explain.show { display: block; }
+.q-explain .lbl { display: block; font-family: var(--ui); font-weight: 800; color: var(--g-text); margin-bottom: 0.15em; }
+.q-explain.note { background: #FFF3A8; border-radius: 3px; box-shadow: 2px 3px 0 rgba(27,31,36,0.12); transform: rotate(-0.4deg); }
+.q-explain.note .lbl { color: #8A3214; }
+.prev { font-size: 0.76rem; font-weight: 700; padding: 0.2em 0.7em; border-radius: 999px; }
+.prev.w { background: rgba(169,50,38,0.1); color: var(--red); }
+.prev.r { background: rgba(47,110,66,0.14); color: var(--green); }
+
+/* μαθηματικά: ποτέ σπάσιμο μέσα σε έκφραση */
+.katex { white-space: nowrap; font-size: 1.08em; }
+.katex-display { margin: 0.4em 0; overflow-x: auto; overflow-y: hidden; }
+
+.ai-row { margin-top: 0.8rem; }
+.ai-ask-btn { background: var(--ink); color: #F6F1E5; border: none; border-radius: 999px; padding: 0.55em 1.1em; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
+.ai-ask-btn:disabled { opacity: 0.6; cursor: default; }
+.ai-explain { display: none; margin-top: 0.8rem; padding: 0.9em 1.1em; background: var(--sheet-2); border-radius: 10px; font-size: 0.94rem; }
+.ai-explain.show { display: block; }
+.ai-explain .ai-label { display: block; font-weight: 700; margin-bottom: 0.3em; }
+
+.done { display: none; text-align: center; padding: 2rem 1rem; }
+.done.show { display: block; }
+.done a { display: inline-block; font-weight: 700; color: var(--g-text); padding: 0.6em 0; }
+.reset-link { display: block; margin: 1.6rem auto 0; background: none; border: none; color: var(--soft); text-decoration: underline; font-size: 0.85rem; cursor: pointer; padding: 0.6em; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bar i { transition: none; }
+}

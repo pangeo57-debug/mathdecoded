@@ -17,229 +17,118 @@
 <meta property="og:image" content="https://pangeo57-debug.github.io/mathdecoded/og-image.png">
 <meta property="og:locale" content="el_GR">
 <meta name="twitter:card" content="summary_large_image">
-
-<style>
-  :root {
-    --cream: #EDE6D3;
-    --cream-2: #F6F1E5;
-    --cream-dark: #DBC8AA;
-    --ink: #1B1F24;
-    --ink-soft: #4A4740;
-    --teal: #436074;
-    --teal-deep: #2E4453;
-    --orange: #D08F4A;
-    --terracotta: #A54E2A;
-    --border: rgba(27,31,36,0.14);
-    --radius: 14px;
-    --serif: Georgia, 'Times New Roman', ui-serif, serif;
-    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  }
-
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    font-family: var(--sans);
-    color: var(--ink);
-    background: var(--cream);
-    line-height: 1.6;
-  }
-  img { max-width: 100%; display: block; height: auto; }
-  a { color: inherit; }
-  section { padding: 3.5rem 1.5rem; }
-  .wrap { max-width: 860px; margin: 0 auto; }
-  h1, h2, h3 { font-family: var(--serif); line-height: 1.15; margin: 0 0 0.6em; }
-  h2 { font-size: clamp(1.5rem, 3.2vw, 2.1rem); }
-  h3 { font-size: 1.2rem; }
-  .eyebrow {
-    font-size: 0.8rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--terracotta);
-    font-weight: 700;
-    margin-bottom: 0.8em;
-    display: block;
-  }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5em;
-    padding: 0.7em 1.4em;
-    border-radius: 999px;
-    font-weight: 700;
-    text-decoration: none;
-    border: 2px solid transparent;
-    cursor: pointer;
-    font-size: 0.95rem;
-  }
-  .btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
-  .btn-ghost:hover { background: var(--ink); color: var(--cream); }
-
-  header {
-    position: sticky; top: 0; z-index: 20;
-    background: rgba(237,230,211,0.92);
-    backdrop-filter: blur(6px);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav {
-    max-width: 1080px; margin: 0 auto;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0.8rem 1.5rem;
-  }
-  .brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
-  .brand img { width: 40px; height: 40px; border-radius: 50%; }
-  .brand span { font-family: var(--serif); font-weight: 700; font-size: 1.25rem; letter-spacing: 0.02em; }
-
-  /* grade accordion */
-  .grade {
-    background: var(--cream-2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    margin-bottom: 1rem;
-    overflow: hidden;
-  }
-  .grade-head {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 1.2rem 1.6rem; cursor: pointer; user-select: none;
-    font-family: var(--serif); font-weight: 700; font-size: 1.2rem;
-  }
-  .grade-head .count { font-family: var(--sans); font-weight: 600; font-size: 0.8rem; color: var(--ink-soft); }
-  .grade-head .arrow { transition: transform 0.2s ease; font-size: 1rem; color: var(--terracotta); }
-  .grade.open .grade-head .arrow { transform: rotate(90deg); }
-  .grade-body { display: none; padding: 0 1.6rem 1.4rem; }
-  .grade.open .grade-body { display: block; }
-
-  .chapter-list { display: grid; gap: 0.7rem; }
-  .chapter {
-    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    padding: 0.85rem 1.1rem; border-radius: 10px;
-    background: var(--cream); border: 1px solid var(--border);
-    text-decoration: none; color: var(--ink);
-  }
-  .chapter.live:hover { border-color: var(--teal); }
-  .chapter.live .chapter-title { font-weight: 700; }
-  .chapter.soon { opacity: 0.55; cursor: default; }
-  .chapter-sub { font-size: 0.82rem; color: var(--ink-soft); }
-  .chapter-badge {
-    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em;
-    padding: 0.25em 0.7em; border-radius: 999px; white-space: nowrap;
-  }
-  .chapter.live .chapter-badge { background: var(--teal); color: var(--cream-2); }
-  .chapter.soon .chapter-badge { background: var(--cream-dark); color: var(--ink-soft); }
-
-  .chapter-prog { height: 4px; background: var(--cream-dark); border-radius: 2px; margin-top: 0.35rem; overflow: hidden; max-width: 220px; }
-  .chapter-prog i { display: block; height: 100%; background: var(--terracotta); }
-  .me { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; margin-top: 1.2rem; padding: 1rem 1.2rem; background: var(--cream-2); border: 1px solid var(--border); border-radius: var(--radius); }
-  .me .streak { font-weight: 700; }
-  .me a { margin-left: auto; background: var(--terracotta); color: #fff; border-radius: 999px; padding: 0.5em 1.1em; font-weight: 700; text-decoration: none; font-size: 0.9rem; }
-  footer {
-    text-align: center; padding: 2.4rem 1.5rem; font-size: 0.85rem; color: var(--ink-soft);
-  }
-</style>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/app.css">
 </head>
 <body>
 
-<header>
-  <nav class="nav">
-    <a class="brand" href="index.html">
-      <img src="icon-192.png" width="40" height="40" alt="MathDecoded">
-      <span>MathDecoded</span>
-    </a>
-    <a class="btn btn-ghost" href="index.html">← Αρχική</a>
+<header class="top">
+  <nav>
+    <a class="brand" href="index.html"><img src="icon-192.png" width="34" height="34" alt="">MathDecoded</a>
+    <a class="back" href="index.html">← Αρχική</a>
   </nav>
 </header>
 
-<main>
-  <section>
-    <div class="wrap">
-      <span class="eyebrow">Αποθετήριο ασκήσεων</span>
-      <h2>Εξάσκηση ανά τάξη &amp; κεφάλαιο</h2>
-      <p style="color:var(--ink-soft);">
-        Διάλεξε τάξη, μετά κεφάλαιο. Στο Γυμνάσιο θα βρεις Σωστό ή Λάθος και πολλαπλής επιλογής με άμεση διόρθωση, και ανοιχτές ασκήσεις με λύση.
-        Στο Λύκειο οι ασκήσεις είναι ανοιχτές με λύση βήμα βήμα, και πολλαπλής επιλογής όπου ταιριάζει η σύντομη απάντηση.
-      </p>
-      <div class="me" id="me" hidden></div>
+<main class="page">
+  <div class="intro">
+    <div>
+      <h1>Ασκήσεις</h1>
+      <p>Διάλεξε τάξη και κεφάλαιο. Όσο λύνεις, το σχήμα του κεφαλαίου χρωματίζεται.</p>
     </div>
-  </section>
-
-  <section style="padding-top:0;">
-    <div class="wrap" id="gradesRoot"></div>
-  </section>
+    <div id="emblem"></div>
+  </div>
+  <div class="grades" id="grades" role="tablist" aria-label="Τάξη"></div>
+  <a class="resume" id="resume" hidden></a>
+  <div id="chapters" role="tabpanel"></div>
 </main>
 
-<footer>
-  &copy; <span id="year"></span> MathDecoded. Αποθετήριο ασκήσεων. · <a href="privacy.html">Απόρρητο</a> · <a href="oroi.html">Όροι</a></footer>
+<footer>&copy; <span id="year"></span> MathDecoded · <a href="privacy.html">Απόρρητο</a> · <a href="oroi.html">Όροι</a></footer>
 
 <script src="data/index.js"></script>
 <script src="progress.js"></script>
+<script src="assets/rosette.js"></script>
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
-}
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
 
-const root = document.getElementById('gradesRoot');
+document.getElementById('emblem').innerHTML = MDRosette.svg(1, 1);
 const P = window.MDProgress;
-const allCh = (window.CHAPTER_LIST || []).flatMap(g => g.chapters);
-if (P) {
-  const s = P.streak(), l = P.last();
-  const lc = l && allCh.find(c => c.id === l.ch && c.count);
-  if (s || lc) {
-    const me = document.getElementById('me');
-    me.innerHTML = `<span class="streak">🔥 ${s} ${s === 1 ? 'μέρα' : 'μέρες'} συνεχόμενη εξάσκηση</span>` +
-      (lc ? `<a href="quiz.html?ch=${lc.id}">Συνέχισε: ${lc.title} →</a>` : '');
-    me.hidden = false;
-  }
+const grades = window.CHAPTER_LIST || [];
+const KEY = 'md-grade';
+const sum = id => P ? P.summary(id) : { done: 0, wrong: 0 };
+
+// «Άλγεβρα · Κεφάλαιο 2 — Τίτλος» -> ομάδα «Άλγεβρα», αριθμός 2, όνομα «Τίτλος»
+function parse(title) {
+  const parts = title.split(' · ');
+  const extra = parts[0] === 'Επιπλέον';
+  if (extra) parts.shift();
+  const last = parts.pop();
+  const m = last.match(/^Κεφάλαιο (\d+) — (.+)$/);
+  return { extra, group: parts.join(' · '), num: m ? m[1] : '★', name: m ? m[2] : last };
 }
 
-function progLine(ch) {
-  const s = P ? P.summary(ch.id) : { done: 0 };
-  if (!s.done) return `<div class="chapter-sub">${ch.count} ασκήσεις</div>`;
-  const pct = Math.min(100, Math.round(s.done / ch.count * 100));
-  return `<div class="chapter-sub">${s.done} / ${ch.count} λυμένες${s.wrong ? ` · ${s.wrong} ${s.wrong === 1 ? "λάθος" : "λάθη"} για επανάληψη` : ''}</div><div class="chapter-prog"><i style="width:${pct}%"></i></div>`;
+function row(ch, p) {
+  const s = sum(ch.id);
+  const meta = !ch.count ? 'Έρχεται σύντομα'
+    : !s.done ? `${ch.count} ασκήσεις`
+    : `${Math.min(s.done, ch.count)} από ${ch.count} λυμένες` + (s.wrong ? ` · <em>${s.wrong} ${s.wrong === 1 ? 'λάθος' : 'λάθη'}</em>` : '');
+  const inner = `${MDRosette.svg(s.done, ch.count, p.num)}<span><strong>${p.name}</strong><small>${meta}</small></span>`;
+  return ch.count ? `<a class="row" href="quiz.html?ch=${ch.id}">${inner}</a>` : `<div class="row">${inner}</div>`;
 }
 
-(window.CHAPTER_LIST || []).forEach((grade) => {
-  const liveCount = grade.chapters.filter(c => c.count).length;
-
-  const card = document.createElement('div');
-  card.className = 'grade';
-
-  const head = document.createElement('div');
-  head.className = 'grade-head';
-  head.innerHTML = `<span>${grade.grade}${grade.book ? `<small style="display:block;font:400 0.78rem var(--sans);color:var(--ink-soft);margin-top:0.15rem;">${grade.book}</small>` : ''}</span><span class="count">${liveCount > 0 ? liveCount + (liveCount === 1 ? ' κεφάλαιο' : ' κεφάλαια') : 'Έρχεται σύντομα'} <span class="arrow">›</span></span>`;
-  head.addEventListener('click', () => card.classList.toggle('open'));
-
-  const body = document.createElement('div');
-  body.className = 'grade-body';
-  const list = document.createElement('div');
-  list.className = 'chapter-list';
-
-  grade.chapters.forEach(ch => {
-    const isLive = !!ch.count;
-    const el = document.createElement(isLive ? 'a' : 'div');
-    el.className = 'chapter ' + (isLive ? 'live' : 'soon');
-    if (isLive) el.href = 'quiz.html?ch=' + ch.id;
-    el.innerHTML = `
-      <div>
-        <div class="chapter-title">${ch.title}</div>
-        ${isLive ? progLine(ch) : ''}
-      </div>
-      <span class="chapter-badge">${isLive ? 'Ξεκίνα →' : 'Έρχεται σύντομα'}</span>
-    `;
-    list.appendChild(el);
+function blocks(list, fallback) {
+  const groups = [];
+  list.forEach(x => {
+    const name = x.p.group || (x.p.num === '★' ? '' : fallback);
+    let g = groups.find(g => g.name === name);
+    if (!g) groups.push(g = { name, items: [] });
+    g.items.push(x);
   });
+  return groups.map(g => `<section class="block">${g.name ? `<h2>${g.name}</h2>` : ''}<div class="rows${g.name ? '' : ' wide'}">${g.items.map(x => row(x.ch, x.p)).join('')}</div></section>`).join('');
+}
 
-  body.appendChild(list);
-  card.appendChild(head);
-  card.appendChild(body);
-  root.appendChild(card);
+function select(i) {
+  const grade = grades[i];
+  document.body.dataset.grade = Math.min(i + 1, 4);
+  [...document.querySelectorAll('.grade-tab')].forEach((t, k) => t.setAttribute('aria-selected', k === i));
+  const all = grade.chapters.map(ch => ({ ch, p: parse(ch.title) }));
+  const main = all.filter(x => !x.p.extra), extra = all.filter(x => x.p.extra);
+  document.getElementById('chapters').innerHTML = blocks(main, 'Κεφάλαια') +
+    (extra.length ? `<details class="extra"><summary>Επιπλέον ασκήσεις (${extra.length} κεφάλαια)</summary>${blocks(extra, 'Κεφάλαια')}</details>` : '');
+  try { localStorage.setItem(KEY, i); } catch (e) {}
+  history.replaceState(null, '', '#g' + (i + 1));
+}
 
-  // ανοίγει αυτόματα η πρώτη τάξη που έχει έτοιμο κεφάλαιο
-  if (liveCount > 0 && !root.querySelector('.grade.open')) {
-    card.classList.add('open');
-  }
+grades.forEach((g, i) => {
+  const [letter, ...school] = g.grade.split(' ');
+  const total = g.chapters.reduce((n, c) => n + (c.count || 0), 0);
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'grade-tab'; b.setAttribute('role', 'tab');
+  b.dataset.grade = Math.min(i + 1, 4);
+  b.innerHTML = `<b>${letter.replace("'", '\u0374')}</b><span>${school.join(' ')}</span><small>${total.toLocaleString('el-GR')} ασκήσεις</small>`;
+  b.addEventListener('click', () => select(i));
+  document.getElementById('grades').appendChild(b);
 });
+
+const last = P && P.last();
+const lastGrade = last ? grades.findIndex(g => g.chapters.some(c => c.id === last.ch)) : -1;
+if (lastGrade >= 0) {
+  const ch = grades[lastGrade].chapters.find(c => c.id === last.ch);
+  const p = parse(ch.title), s = sum(ch.id), days = P.streak();
+  const el = document.getElementById('resume');
+  el.href = 'quiz.html?ch=' + ch.id;
+  el.innerHTML = `${MDRosette.svg(s.done, ch.count, p.num)}<span><strong>Συνέχισε: ${p.name}</strong><small>${grades[lastGrade].grade}` +
+    (days ? ` · ${days} ${days === 1 ? 'μέρα' : 'μέρες'} στη σειρά` : '') + `</small></span>`;
+  el.hidden = false;
+}
+
+const fromHash = () => { const m = location.hash.match(/^#g(\d)$/); return m && grades[m[1] - 1] ? m[1] - 1 : -1; };
+let stored = -1;
+try { const v = localStorage.getItem(KEY); if (v !== null && grades[+v]) stored = +v; } catch (e) {}
+if (grades.length) select([fromHash(), stored, lastGrade, 0].find(i => i >= 0));
+window.addEventListener('hashchange', () => { if (fromHash() >= 0) select(fromHash()); });
+// με «πίσω» από ένα κεφάλαιο, ξαναζωγραφίζεται η πρόοδος
+window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 </script>
 
 </body>
